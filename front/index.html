@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Dental</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="dist/CSS/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#" onclick="mostrar('inicio')">Clínica Dental</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrar('inicio')">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrar('agendas')">Mis Agendas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrar('cita')">Agendar Cita</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrar('panel')">Panel Admin</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrar('alta')">Alta Profesionales</a></li>
+      </ul>
+
+      <div>
+        <button class="btn btn-outline-primary btn-sm" onclick="mostrar('agendas')">Usuario</button>
+        <button class="btn btn-outline-secondary btn-sm" onclick="mostrar('panel')">Admin</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <div id="inicio">
+    <h1 class="mb-3">Bienvenido</h1>
+    <p>Clínica Dental - sistema de ejemplo.</p>
+
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Noticia 1</h5>
+            <p class="card-text">Promoción en limpieza dental.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Noticia 2</h5>
+            <p class="card-text">Nuevo odontólogo disponible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Noticia 3</h5>
+            <p class="card-text">Horario extendido los sábados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="agendas" class="d-none mt-4">
+    <h2 class="mb-3">Mis Agendas</h2>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <p class="mb-1">Cita con Dra. Pérez</p>
+        <p class="mb-1">Fecha: 25/05/2026</p>
+        <p class="mb-2">Hora: 10:30</p>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetalle"
+          onclick="cargarDetalle('25/05/2026','10:30','Dra. María Pérez','Limpieza','Confirmada')">
+          Ver detalle
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <p class="mb-1">Cita con Dr. López</p>
+        <p class="mb-1">Fecha: 10/06/2026</p>
+        <p class="mb-2">Hora: 08:00</p>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetalle"
+          onclick="cargarDetalle('10/06/2026','08:00','Dr. Juan López','Consulta','Pendiente')">
+          Ver detalle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cita" class="d-none mt-4">
+    <h2 class="mb-3">Agendar Cita</h2>
+
+    <form id="formCita">
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" value="Juan Pérez">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Odontólogo</label>
+        <select class="form-control">
+          <option>Dra. María Pérez</option>
+          <option>Dr. Juan López</option>
+          <option>Dra. Ana Gómez</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Hora</label>
+        <input type="time" class="form-control">
+      </div>
+
+      <button type="submit" class="btn btn-success">Confirmar cita</button>
+    </form>
+  </div>
+
+  <div id="panel" class="d-none mt-4">
+    <h2 class="mb-3">Panel de Control</h2>
+
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Odontólogo</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00</td>
+            <td>María López</td>
+            <td>Dr. Juan López</td>
+            <td>Confirmada</td>
+            <td><button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalAdmin">Abrir</button></td>
+          </tr>
+          <tr>
+            <td>10:30</td>
+            <td>Juan Pérez</td>
+            <td>Dra. María Pérez</td>
+            <td>Pendiente</td>
+            <td><button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalAdmin">Abrir</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="alta" class="d-none mt-4">
+    <h2 class="mb-3">Alta de Profesionales</h2>
+
+    <form id="formProfe">
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" value="Dra. Carolina Ruiz">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Especialidad</label>
+        <input type="text" class="form-control" value="Ortodoncia">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Matrícula</label>
+        <input type="text" class="form-control" value="OD-12345">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Horarios</label>
+        <input type="text" class="form-control" value="Lun a Vie 09:00 a 17:00">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </form>
+  </div>
+
+</div>
+
+<div class="modal fade" id="modalDetalle" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detalle de cita</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Fecha:</strong> <span id="fecha"></span></p>
+        <p><strong>Hora:</strong> <span id="hora"></span></p>
+        <p><strong>Odontólogo:</strong> <span id="odonto"></span></p>
+        <p><strong>Tratamiento:</strong> <span id="trat"></span></p>
+        <p><strong>Estado:</strong> <span id="estado"></span></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalExito" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Éxito</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Cita agendada correctamente.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" data-bs-dismiss="modal">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalAdmin" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Administrador</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Acá van las opciones para modificar o borrar.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="dist/JS/js.js"></script>
+</body>
+</html>
